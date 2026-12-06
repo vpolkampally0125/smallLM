@@ -9,7 +9,7 @@ import time
 
 import numpy as np
 
-from scratchlm.tokenizer import Tokenizer
+from smallllm.tokenizer import Tokenizer
 
 BATCH_SIZE = 1_000_000
 

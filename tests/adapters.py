@@ -8,23 +8,23 @@ import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
-from scratchlm.adamw import AdamW
-from scratchlm.checkpoint import load_checkpoint, save_checkpoint
-from scratchlm.clipping import gradient_clipping
-from scratchlm.cross_entropy import cross_entropy
-from scratchlm.data_loading import get_batch
-from scratchlm.embedding import Embedding
-from scratchlm.multihead import MultiHeadSelfAttention
-from scratchlm.scheduler import get_lr_cosine_schedule
-from scratchlm.tokenizer import Tokenizer
-from scratchlm.linear import Linear
-from scratchlm.rmsnorm import RMSNorm
-from scratchlm.swiglu import SwiGLU, silu
-from scratchlm.rope import RotaryPositionalEmbedding
-from scratchlm.softmax import softmax
-from scratchlm.scaled_dot_product import scaled_dot_product_attention
-from scratchlm.transformer_block import transformer_block
-from scratchlm.transformer_lm import transformer_lm
+from smallllm.adamw import AdamW
+from smallllm.checkpoint import load_checkpoint, save_checkpoint
+from smallllm.clipping import gradient_clipping
+from smallllm.cross_entropy import cross_entropy
+from smallllm.data_loading import get_batch
+from smallllm.embedding import Embedding
+from smallllm.multihead import MultiHeadSelfAttention
+from smallllm.scheduler import get_lr_cosine_schedule
+from smallllm.tokenizer import Tokenizer
+from smallllm.linear import Linear
+from smallllm.rmsnorm import RMSNorm
+from smallllm.swiglu import SwiGLU, silu
+from smallllm.rope import RotaryPositionalEmbedding
+from smallllm.softmax import softmax
+from smallllm.scaled_dot_product import scaled_dot_product_attention
+from smallllm.transformer_block import transformer_block
+from smallllm.transformer_lm import transformer_lm
 
 def run_linear(
     d_in: int,
@@ -659,6 +659,6 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    from scratchlm.train_bpe import tokenizer
+    from smallllm.train_bpe import tokenizer
 
     return tokenizer(input_path, vocab_size, special_tokens)

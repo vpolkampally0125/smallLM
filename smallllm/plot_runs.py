@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from scratchlm.experiment_logger import read_metrics
+from smallllm.experiment_logger import read_metrics
 
 
 def series(records, key, xkey):

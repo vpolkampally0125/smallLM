@@ -1,7 +1,7 @@
 import pickle
 import time
 
-from scratchlm.train_bpe import tokenizer
+from smallllm.train_bpe import tokenizer
 
 
 def main():

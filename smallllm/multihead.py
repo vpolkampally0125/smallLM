@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
-from scratchlm.linear import Linear
-from scratchlm.scaled_dot_product import scaled_dot_product_attention
-from scratchlm.rope import RotaryPositionalEmbedding  
+from smallllm.linear import Linear
+from smallllm.scaled_dot_product import scaled_dot_product_attention
+from smallllm.rope import RotaryPositionalEmbedding  
 
 
 class MultiHeadSelfAttention(nn.Module):

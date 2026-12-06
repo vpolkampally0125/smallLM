@@ -9,7 +9,7 @@ Library use:
     print(tokenizer.decode(ids))
 
 CLI use (match the model flags to the ones you trained with):
-    uv run python scratchlm/decode.py --checkpoint ckpt/run.pt \
+    uv run python smallllm/decode.py --checkpoint ckpt/run.pt \
         --vocab tiny_stories_vocab.pkl --merges tiny_stories_merges.pkl \
         --vocab-size 10000 --context-length 256 --d-model 512 --num-layers 4 \
         --num-heads 16 --d-ff 1344 --prompt "Once upon a time" \
@@ -93,8 +93,8 @@ def generate_text(model, tokenizer, prompt: str, **kwargs) -> str:
 
 
 def main() -> None:
-    from scratchlm.model import TransformerLM
-    from scratchlm.tokenizer import Tokenizer
+    from smallllm.model import TransformerLM
+    from smallllm.tokenizer import Tokenizer
 
     p = argparse.ArgumentParser()
     p.add_argument("--checkpoint", required=True)

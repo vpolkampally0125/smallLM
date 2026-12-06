@@ -1,5 +1,5 @@
 import torch
-from scratchlm.sgd import SGD
+from smallllm.sgd import SGD
 
 weights = torch.nn.Parameter(5 * torch.randn((10, 10)))
 opt = SGD([weights], lr=1000)

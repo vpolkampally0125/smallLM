@@ -1,10 +1,10 @@
 
 from torch import nn
 import torch
-from scratchlm.transformer_block import transformer_block
-from scratchlm.embedding import Embedding
-from scratchlm.rmsnorm import RMSNorm
-from scratchlm.linear import Linear
+from smallllm.transformer_block import transformer_block
+from smallllm.embedding import Embedding
+from smallllm.rmsnorm import RMSNorm
+from smallllm.linear import Linear
 
 
 class transformer_lm(nn.Module):
