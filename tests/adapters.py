@@ -8,23 +8,23 @@ import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
-from cs336_basics.adamw import AdamW
-from cs336_basics.checkpoint import load_checkpoint, save_checkpoint
-from cs336_basics.clipping import gradient_clipping
-from cs336_basics.cross_entropy import cross_entropy
-from cs336_basics.data_loading import get_batch
-from cs336_basics.embedding import Embedding
-from cs336_basics.multihead import MultiHeadSelfAttention
-from cs336_basics.scheduler import get_lr_cosine_schedule
-from cs336_basics.tokenizer import Tokenizer
-from cs336_basics.linear import Linear
-from cs336_basics.rmsnorm import RMSNorm
-from cs336_basics.swiglu import SwiGLU, silu
-from cs336_basics.rope import RotaryPositionalEmbedding
-from cs336_basics.softmax import softmax
-from cs336_basics.scaled_dot_product import scaled_dot_product_attention
-from cs336_basics.transformer_block import transformer_block
-from cs336_basics.transformer_lm import transformer_lm
+from scratchlm.adamw import AdamW
+from scratchlm.checkpoint import load_checkpoint, save_checkpoint
+from scratchlm.clipping import gradient_clipping
+from scratchlm.cross_entropy import cross_entropy
+from scratchlm.data_loading import get_batch
+from scratchlm.embedding import Embedding
+from scratchlm.multihead import MultiHeadSelfAttention
+from scratchlm.scheduler import get_lr_cosine_schedule
+from scratchlm.tokenizer import Tokenizer
+from scratchlm.linear import Linear
+from scratchlm.rmsnorm import RMSNorm
+from scratchlm.swiglu import SwiGLU, silu
+from scratchlm.rope import RotaryPositionalEmbedding
+from scratchlm.softmax import softmax
+from scratchlm.scaled_dot_product import scaled_dot_product_attention
+from scratchlm.transformer_block import transformer_block
+from scratchlm.transformer_lm import transformer_lm
 
 def run_linear(
     d_in: int,
@@ -659,6 +659,6 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    from cs336_basics.train_bpe import tokenizer
+    from scratchlm.train_bpe import tokenizer
 
     return tokenizer(input_path, vocab_size, special_tokens)

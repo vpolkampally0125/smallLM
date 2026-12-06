@@ -9,7 +9,7 @@ import time
 
 import numpy as np
 
-from cs336_basics.tokenizer import Tokenizer
+from scratchlm.tokenizer import Tokenizer
 
 BATCH_SIZE = 1_000_000
 

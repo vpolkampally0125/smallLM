@@ -2,11 +2,9 @@
 
 A decoder-only Transformer language model and everything around it, written from scratch in PyTorch: BPE tokenizer, model, optimizer, training loop and text generation. The only pieces taken from libraries are tensor primitives like `torch.Tensor` and `nn.Parameter`.
 
-Built from the Stanford CS336 (Spring 2025) Assignment 1 handout: [cs336_assignment1_basics.pdf](./cs336_assignment1_basics.pdf).
-
 ## What's in here
 
-All code is in `cs336_basics/`.
+All code is in `scratchlm/`.
 
 | Area | Files |
 | --- | --- |
@@ -43,7 +41,7 @@ cd ..
 **1. Train a tokenizer.** `run_train_bpe.py` has the input file and vocab size hardcoded at the top, so edit those first, then:
 
 ```sh
-uv run python -m cs336_basics.run_train_bpe
+uv run python -m scratchlm.run_train_bpe
 ```
 
 This writes the vocab and merges as pickle files.
@@ -51,14 +49,14 @@ This writes the vocab and merges as pickle files.
 **2. Encode the dataset** into a NumPy array of token IDs:
 
 ```sh
-uv run python -m cs336_basics.encode_dataset data/TinyStoriesV2-GPT4-train.txt train.npy \
+uv run python -m scratchlm.encode_dataset data/TinyStoriesV2-GPT4-train.txt train.npy \
     --vocab tiny_stories_vocab.pkl --merges tiny_stories_merges.pkl
 ```
 
 **3. Train.**
 
 ```sh
-uv run python -m cs336_basics.training \
+uv run python -m scratchlm.training \
     --train-data train.npy --val-data val.npy --vocab-size 10000 \
     --checkpoint-path ckpt/run.pt --run-name baseline
 ```
@@ -68,7 +66,7 @@ Metrics go to `runs/<run-name>/metrics.jsonl`. Add `--resume` to continue a run,
 **4. Generate.**
 
 ```sh
-uv run python cs336_basics/decode.py --checkpoint ckpt/run.pt \
+uv run python scratchlm/decode.py --checkpoint ckpt/run.pt \
     --vocab tiny_stories_vocab.pkl --merges tiny_stories_merges.pkl \
     --vocab-size 10000 --context-length 256 --d-model 512 --num-layers 4 \
     --num-heads 16 --d-ff 1344 --prompt "Once upon a time" \
@@ -80,7 +78,7 @@ The model flags must match the ones used for training.
 **5. Compare runs.**
 
 ```sh
-uv run python cs336_basics/plot_runs.py runs/* --out curves.png
+uv run python scratchlm/plot_runs.py runs/* --out curves.png
 uv run python sweep.py --lrs 1e-4 3e-4 1e-3 --steps 2000 --prefix sw1 \
     --train-data train.npy --val-data val.npy --vocab-size 10000
 ```

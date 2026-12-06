@@ -1,5 +1,5 @@
 import torch
-from cs336_basics.softmax import softmax
+from scratchlm.softmax import softmax
 
 def scaled_dot_product_attention(query, key, value, mask=None):
     """

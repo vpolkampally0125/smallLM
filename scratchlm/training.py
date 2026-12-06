@@ -1,7 +1,7 @@
 """Training script for a Transformer language model (with experiment tracking).
 
 Example:
-    uv run python cs336_basics/training.py \
+    uv run python scratchlm/training.py \
         --train-data data/train.bin --val-data data/val.bin \
         --vocab-size 10000 --context-length 256 \
         --d-model 512 --num-layers 4 --num-heads 16 --d-ff 1344 \
@@ -17,13 +17,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from cs336_basics.adamw import AdamW
-from cs336_basics.checkpoint import load_checkpoint, save_checkpoint
-from cs336_basics.data_loading import get_batch
-from cs336_basics.clipping import gradient_clipping
-from cs336_basics.experiment_logger import ExperimentLogger
-from cs336_basics.scheduler import get_lr_cosine_schedule
-from cs336_basics.transformer_lm import transformer_lm as TransformerLM
+from scratchlm.adamw import AdamW
+from scratchlm.checkpoint import load_checkpoint, save_checkpoint
+from scratchlm.data_loading import get_batch
+from scratchlm.clipping import gradient_clipping
+from scratchlm.experiment_logger import ExperimentLogger
+from scratchlm.scheduler import get_lr_cosine_schedule
+from scratchlm.transformer_lm import transformer_lm as TransformerLM
 
 
 def parse_args() -> argparse.Namespace:
