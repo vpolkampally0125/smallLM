@@ -2,7 +2,7 @@ import pickle
 import regex as re
 from collections.abc import Iterable, Iterator
 
-from smallllm.train_bpe import PAT
+from smalllm.train_bpe import PAT
 
 
 class Tokenizer:

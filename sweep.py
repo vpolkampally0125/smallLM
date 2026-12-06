@@ -3,7 +3,7 @@
     python sweep.py --lrs 1e-4 3e-4 1e-3 3e-3 1e-2 --steps 2000 --batch-size 128 --prefix sw1 \
         --train-data data/train.bin --val-data data/val.bin --vocab-size 10000 --compile
 
-For each lr it runs `python -m smallllm.training` with run name <prefix>-lr<lr>, cosine decay ending
+For each lr it runs `python -m smalllm.training` with run name <prefix>-lr<lr>, cosine decay ending
 exactly at --steps, and min_lr = lr / 10. Behavior:
   * a run that already finished (final val_loss logged at --steps) is skipped;
   * a run with a checkpoint but not finished is continued with --resume;
@@ -18,7 +18,7 @@ import os
 import subprocess
 import sys
 
-from smallllm.experiment_logger import read_metrics
+from smalllm.experiment_logger import read_metrics
 
 
 def finished(run_dir: str, steps: int) -> bool:
@@ -82,7 +82,7 @@ def main() -> None:
 
         os.makedirs(args.ckpt_dir, exist_ok=True)
         cmd = [
-            sys.executable, "-m", "smallllm.training",
+            sys.executable, "-m", "smalllm.training",
             "--lr", str(lr), "--min-lr", str(lr * args.min_lr_frac),
             "--warmup-steps", str(warmup),
             "--max-steps", str(args.steps), "--cosine-steps", str(args.steps),

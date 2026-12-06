@@ -795,7 +795,7 @@ wheels = [
 ]
 
 [[package]]
-name = "smallllm"
+name = "smalllm"
 version = "26.0.0"
 source = { editable = "." }
 dependencies = [

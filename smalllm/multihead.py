@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
-from smallllm.linear import Linear
-from smallllm.scaled_dot_product import scaled_dot_product_attention
-from smallllm.rope import RotaryPositionalEmbedding  
+from smalllm.linear import Linear
+from smalllm.scaled_dot_product import scaled_dot_product_attention
+from smalllm.rope import RotaryPositionalEmbedding  
 
 
 class MultiHeadSelfAttention(nn.Module):

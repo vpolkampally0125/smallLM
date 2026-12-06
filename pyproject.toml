@@ -1,5 +1,5 @@
 [project]
-name = "smallllm"
+name = "smalllm"
 version = "26.0.0"
 description = "A decoder-only Transformer language model built from scratch in PyTorch"
 readme = "README.md"
@@ -26,7 +26,7 @@ requires = ["uv_build>=0.11.0,<0.12.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "smallllm"
+module-name = "smalllm"
 module-root = ""
 
 [tool.uv]

@@ -1,7 +1,7 @@
 """Training script for a Transformer language model (with experiment tracking).
 
 Example:
-    uv run python smallllm/training.py \
+    uv run python smalllm/training.py \
         --train-data data/train.bin --val-data data/val.bin \
         --vocab-size 10000 --context-length 256 \
         --d-model 512 --num-layers 4 --num-heads 16 --d-ff 1344 \
@@ -17,13 +17,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from smallllm.adamw import AdamW
-from smallllm.checkpoint import load_checkpoint, save_checkpoint
-from smallllm.data_loading import get_batch
-from smallllm.clipping import gradient_clipping
-from smallllm.experiment_logger import ExperimentLogger
-from smallllm.scheduler import get_lr_cosine_schedule
-from smallllm.transformer_lm import transformer_lm as TransformerLM
+from smalllm.adamw import AdamW
+from smalllm.checkpoint import load_checkpoint, save_checkpoint
+from smalllm.data_loading import get_batch
+from smalllm.clipping import gradient_clipping
+from smalllm.experiment_logger import ExperimentLogger
+from smalllm.scheduler import get_lr_cosine_schedule
+from smalllm.transformer_lm import transformer_lm as TransformerLM
 
 
 def parse_args() -> argparse.Namespace:

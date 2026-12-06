@@ -1,8 +1,8 @@
 import torch
 from torch import nn
-from smallllm.rmsnorm import RMSNorm
-from smallllm.swiglu import SwiGLU
-from smallllm.multihead import MultiHeadSelfAttention
+from smalllm.rmsnorm import RMSNorm
+from smalllm.swiglu import SwiGLU
+from smalllm.multihead import MultiHeadSelfAttention
 
 
 class transformer_block(nn.Module):

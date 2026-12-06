@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from smallllm.linear import Linear
+from smalllm.linear import Linear
 
 
 def silu(x: torch.Tensor) -> torch.Tensor:

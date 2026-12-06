@@ -1,7 +1,7 @@
 import regex as re
 import multiprocessing as mp
 from collections import Counter, defaultdict
-from smallllm.pretokenization_example import find_chunk_boundaries
+from smalllm.pretokenization_example import find_chunk_boundaries
 
 PAT = r"""'(?:[sdmt]|ll|ve|re)| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+"""
 
